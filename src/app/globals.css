@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0f1419;
+  --panel: #1a2332;
+  --border: #2d3a4f;
+  --accent: #3d9e6f;
+  --warn: #d4a017;
+  --danger: #c44b4b;
+  --muted: #8b9bb4;
+  --text: #e8eef7;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-base font-semibold transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-warehouse-accent text-white hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply btn border border-warehouse-border bg-warehouse-panel text-warehouse-text hover:bg-warehouse-border;
+  }
+  .input {
+    @apply w-full rounded-lg border border-warehouse-border bg-warehouse-panel px-4 py-3 text-warehouse-text outline-none focus:border-warehouse-accent;
+  }
+  .card {
+    @apply rounded-xl border border-warehouse-border bg-warehouse-panel p-4;
+  }
+}
